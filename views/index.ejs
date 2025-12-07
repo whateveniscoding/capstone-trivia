@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Capstone</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body >
+    <div class="stars"></div>
+    <div class="formContainer">
+        <h1>Trivia Master</h1>
+        <%# Cannot read property error generated when requests made to api too rapidly %>
+        <h3><%- data[0]['question'] %></h3>
+        <form action="/submit" method="post">
+            
+        <% if(locals.data) { %>
+            <% for (let i = 0; i < answers.length; i++){ %>
+                <div class="qItem"> 
+                    <input type="radio" id="answer<%- i %>" name="chosenAnswer" value="<%- answers[i] %>"></input>
+                    <label for="answer<%- i %>" value="<%- answers[i] %>"><%- answers[i] %></label> 
+                </div> 
+                
+            <% } %>
+
+        <%# Catch all %>    
+        <%} else {%>
+            <p>error</p>
+        <% } %>
+        <input type="submit" value="Submit answer" id="submitButton">
+        </form>
+        <% if(locals.evaluation) {%>
+        <h3>Your answer to the previous question was <span style="color: <%- evalColor %>;"><%- evaluation %></span>!</h3>
+        <div id="div_counters">
+            <div id="correctCounter">
+                <h3>Correct:</h3>
+                <p style="color: chartreuse;"><%- correctCount %></p>
+            </div>
+            <div id="incorrectCounter">
+                <h3>Incorrect:</h3>
+                <p style="color: red;"><%- incorrectCount %></p>
+            </div>
+        </div>
+        <% } %>
+
+    </div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+</body>
+</html>
